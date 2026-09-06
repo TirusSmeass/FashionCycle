@@ -1270,7 +1270,155 @@
         }
         .slide-up { animation: slideUp 0.5s ease forwards; }
 
-        /* ========== RESPONSIVE ========== */
+        /* ================================================================ */
+        /* ===== TAMBAHAN: CUSTOMER SERVICE & VOLUNTEER ===== */
+        /* ================================================================ */
+
+        /* ===== FLOATING WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 28px;
+            left: 28px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        .whatsapp-float .wa-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 22px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .whatsapp-float .wa-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(37, 211, 102, 0.5);
+        }
+        .whatsapp-float .wa-btn i {
+            font-size: 1.6rem;
+        }
+        .whatsapp-float .wa-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            padding: 4px 14px;
+            border-radius: 100px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+
+        /* ===== VOLUNTEER SECTION ===== */
+        .volunteer-section {
+            padding: 60px 0;
+            background: var(--bg);
+        }
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+            align-items: start;
+        }
+        .volunteer-card {
+            padding: 28px;
+            text-align: center;
+        }
+        .volunteer-card .vol-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #fff;
+            margin: 0 auto 12px;
+        }
+        .volunteer-card .vol-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .volunteer-card .vol-role {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        .volunteer-card .vol-badge {
+            display: inline-block;
+            padding: 2px 14px;
+            background: rgba(0, 184, 148, 0.12);
+            color: var(--primary);
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .volunteer-card .vol-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+        .volunteer-card .vol-chat-btn {
+            margin-top: 14px;
+            padding: 10px 28px;
+            background: var(--gradient);
+            color: #fff;
+            border: none;
+            border-radius: 100px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        .volunteer-card .vol-chat-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== RESPONSIVE TAMBAHAN ===== */
+        @media (max-width: 768px) {
+            .volunteer-grid {
+                grid-template-columns: 1fr;
+            }
+            .whatsapp-float .wa-btn {
+                padding: 12px 18px;
+                font-size: 0.85rem;
+            }
+            .whatsapp-float .wa-btn i {
+                font-size: 1.3rem;
+            }
+            .whatsapp-float .wa-label {
+                font-size: 0.6rem;
+                padding: 2px 10px;
+            }
+        }
+        @media (max-width: 480px) {
+            .whatsapp-float {
+                bottom: 16px;
+                left: 16px;
+            }
+            .whatsapp-float .wa-btn {
+                padding: 10px 14px;
+                font-size: 0.8rem;
+            }
+            .whatsapp-float .wa-btn i {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* ========== RESPONSIVE EXISTING ========== */
         @media (max-width: 1024px) {
             .hero .container { text-align: center; }
             .hero p { margin-left: auto; margin-right: auto; }
@@ -1330,6 +1478,16 @@
     <!-- ========== TOAST ========== -->
     <div class="toast" id="toast"></div>
 
+    <!-- ========== FLOATING WHATSAPP ========== -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/6281212345678?text=Halo%20FashionCycle%20AI%20%F0%9F%91%8B%2C%20saya%20ingin%20bertanya%20tentang%20penggunaan%20platform%20ini." 
+           target="_blank" class="wa-btn" id="waBtn">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chat Customer Service</span>
+        </a>
+        <span class="wa-label">🟢 Online 24 Jam</span>
+    </div>
+
     <!-- ========== NAVBAR ========== -->
     <nav class="navbar" id="navbar">
         <div class="container">
@@ -1341,6 +1499,7 @@
                 <li><a href="#setor">📤 Setor Limbah</a></li>
                 <li><a href="#fitur">⚡ Fitur AI</a></li>
                 <li><a href="#marketplace">🛍️ Marketplace</a></li>
+                <li><a href="#volunteer">🎓 Volunteer</a></li>
                 <li><a href="#impact">🌍 Dampak</a></li>
             </ul>
             <div class="nav-actions">
@@ -1373,6 +1532,17 @@
             <h1>Transformasi Limbah Pesisir<br /><span class="highlight">Menjadi Fashion Berkelanjutan</span></h1>
             <p>Platform AI Agent berbasis mobile yang mengubah limbah pesisir menjadi produk fashion bernilai ekonomi melalui circular economy digital.</p>
             <a href="#setor" class="btn-primary"><i class="fas fa-rocket"></i> Mulai Setor Limbah</a>
+            
+            <!-- TAMBAHAN: Link Cepat ke Volunteer & CS -->
+            <div style="margin-top:16px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+                <a href="#volunteer" style="color:rgba(255,255,255,0.8); font-size:0.9rem; text-decoration:none; border:1px solid rgba(255,255,255,0.2); padding:8px 20px; border-radius:100px; transition:all 0.3s;">
+                    <i class="fas fa-graduation-cap"></i> Bimbingan Volunteer
+                </a>
+                <a href="https://wa.me/6281212345678" target="_blank" style="color:rgba(255,255,255,0.8); font-size:0.9rem; text-decoration:none; border:1px solid rgba(255,255,255,0.2); padding:8px 20px; border-radius:100px; transition:all 0.3s;">
+                    <i class="fab fa-whatsapp" style="color:#25D366;"></i> CS WhatsApp
+                </a>
+            </div>
+
             <div class="hero-stats">
                 <div><h3>500+</h3><p>UMKM Terbantu</p></div>
                 <div><h3 id="totalWasteHero">1.250</h3><p>Kg Limbah Terkelola</p></div>
@@ -1463,7 +1633,6 @@
                 </div>
 
                 <div class="setor-result glass-card" id="setorResult">
-                    <!-- PLACEHOLDER -->
                     <div class="result-placeholder" id="resultPlaceholder">
                         <i class="fas fa-brain"></i>
                         <h4>Tulis deskripsi limbah</h4>
@@ -1473,7 +1642,6 @@
                         </div>
                     </div>
 
-                    <!-- LOADING PROGRESS BAR -->
                     <div class="loading-container" id="loadingContainer">
                         <div class="progress-text" id="progressText">🧠 Menganalisis deskripsi limbah...</div>
                         <div class="progress-bar-wrapper">
@@ -1483,7 +1651,6 @@
                         <div class="progress-status" id="progressStatus">Memproses kata kunci dari teks...</div>
                     </div>
 
-                    <!-- RESULT -->
                     <div class="result-card" id="resultCard" style="display:none;">
                         <div class="result-header">
                             <div class="icon"><i class="fas fa-recycle"></i></div>
@@ -1628,6 +1795,65 @@
         </div>
     </section>
 
+    <!-- ========== VOLUNTEER MAHASISWA ========== -->
+    <section class="volunteer-section" id="volunteer">
+        <div class="container">
+            <span class="section-badge"><i class="fas fa-graduation-cap"></i> Bimbingan</span>
+            <h2 class="section-title"><span>Volunteer</span> Mahasiswa <span>Pendamping</span></h2>
+            <p class="section-desc">Butuh bantuan atau bimbingan cara menggunakan FashionCycle AI? Mahasiswa volunteer kami siap memandu Anda secara gratis melalui WhatsApp!</p>
+
+            <div class="volunteer-grid">
+                <div class="volunteer-card glass-card">
+                    <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="vol-name">Ahmad Naufal Tirus</div>
+                    <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
+                    <span class="vol-badge">🌟 Volunteer Senior</span>
+                    <div class="vol-desc">
+                        Berpengalaman dalam pengembangan AI dan NLP. Siap membantu Anda memahami cara kerja FashionCycle AI, fitur setor limbah, dan analisis NLP.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6282143854418?text=Halo%20Bang%20Naufal%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
+                </div>
+
+                <div class="volunteer-card glass-card">
+                    <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="vol-name">Tegar Eka Pambudi El Akhsan</div>
+                    <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
+                    <span class="vol-badge">🌟 Volunteer Senior</span>
+                    <div class="vol-desc">
+                        Ahli dalam implementasi Rule-Based System dan pengembangan marketplace. Siap memandu Anda cara menghitung nilai limbah dan berbelanja produk fashion daur ulang.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6285820004069?text=Halo%20Bang%20Tegar%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:center; margin-top:20px;">
+                <div class="volunteer-card glass-card" style="max-width:500px; margin:0 auto;">
+                    <div class="vol-avatar"><i class="fas fa-users"></i></div>
+                    <div class="vol-name">Shevi Kusuma Wardani</div>
+                    <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
+                    <span class="vol-badge">🌟 Volunteer Senior</span>
+                    <div class="vol-desc">
+                        Spesialis dalam Circular Impact Tracker dan pemberdayaan UMKM. Siap membantu Anda memahami dampak lingkungan dari setiap setoran dan cara menggunakan fitur tracker.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6285730553648?text=Halo%20Shevi%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:24px; padding:16px; background:rgba(0,184,148,0.05); border-radius:var(--radius-sm); border-left:4px solid var(--primary);">
+                <p style="font-size:0.9rem; color:var(--text-muted);">
+                    <i class="fas fa-info-circle" style="color:var(--primary);"></i> 
+                    <strong>Gratis!</strong> Volunteer mahasiswa siap membimbing Anda menggunakan FashionCycle AI kapan saja melalui WhatsApp.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- ========== IMPACT ========== -->
     <section class="impact-section" id="impact">
         <div class="container">
@@ -1671,86 +1897,41 @@
         // ================================================================
         // 1. KNOWLEDGE BASE (Rule-Based Database)
         // ================================================================
-        // Knowledge Base berisi data 6 jenis limbah pesisir yang didukung
-        // oleh sistem. Setiap jenis limbah memiliki:
-        // - name        : Nama limbah (untuk ditampilkan ke user)
-        // - material    : Bahan/material utama limbah
-        // - quality     : Kualitas default (akan di-override oleh NLP)
-        // - recycle     : Persentase daur ulang default
-        // - pricePerKg  : Harga dasar per kilogram (Rp)
-        // - category    : Kategori nilai (High/Medium/Low/Premium)
-        // - products    : Daftar produk fashion yang bisa dihasilkan
-        // - keywords    : Kata kunci untuk deteksi NLP (case-insensitive)
-        // ================================================================
         const materialDB = {
             jaring: { 
-                name: 'Jaring Nelayan', 
-                material: 'Nylon', 
-                quality: 'Baik', 
-                recycle: '85%', 
-                pricePerKg: 10000,
-                category: 'High Value', 
-                products: ['Tote Bag', 'Sling Bag', 'Dompet', 'Jaket'],
+                name: 'Jaring Nelayan', material: 'Nylon', quality: 'Baik', recycle: '85%', pricePerKg: 10000,
+                category: 'High Value', products: ['Tote Bag', 'Sling Bag', 'Dompet', 'Jaket'],
                 keywords: ['jaring', 'nelayan', 'nylon', 'tali', 'pancing', 'jaring nelayan', 'jaring nylon']
             },
             plastik: { 
-                name: 'Plastik Laut', 
-                material: 'Polyethylene', 
-                quality: 'Sedang', 
-                recycle: '70%', 
-                pricePerKg: 6000,
-                category: 'Medium Value', 
-                products: ['Tas Belanja', 'Tas Jinjing', 'Tempat Pensil'],
+                name: 'Plastik Laut', material: 'Polyethylene', quality: 'Sedang', recycle: '70%', pricePerKg: 6000,
+                category: 'Medium Value', products: ['Tas Belanja', 'Tas Jinjing', 'Tempat Pensil'],
                 keywords: ['plastik', 'botol', 'kemasan', 'polyethylene', 'plastik laut']
             },
             tali: { 
-                name: 'Tali Tambang', 
-                material: 'Polypropylene', 
-                quality: 'Baik', 
-                recycle: '80%', 
-                pricePerKg: 8000,
-                category: 'High Value', 
-                products: ['Tas Anyam', 'Tali Sepatu', 'Gelang'],
+                name: 'Tali Tambang', material: 'Polypropylene', quality: 'Baik', recycle: '80%', pricePerKg: 8000,
+                category: 'High Value', products: ['Tas Anyam', 'Tali Sepatu', 'Gelang'],
                 keywords: ['tali', 'tambang', 'polypropylene', 'tali tambang']
             },
             kerang: { 
-                name: 'Kerang Laut', 
-                material: 'Calcium Carbonate', 
-                quality: 'Premium', 
-                recycle: '90%', 
-                pricePerKg: 12000,
-                category: 'Premium Value', 
-                products: ['Perhiasan', 'Aksesoris', 'Dekorasi'],
+                name: 'Kerang Laut', material: 'Calcium Carbonate', quality: 'Premium', recycle: '90%', pricePerKg: 12000,
+                category: 'Premium Value', products: ['Perhiasan', 'Aksesoris', 'Dekorasi'],
                 keywords: ['kerang', 'cangkang', 'shell', 'tiram', 'kerang laut']
             },
             kaca: { 
-                name: 'Kaca Laut', 
-                material: 'Silica', 
-                quality: 'Baik', 
-                recycle: '75%', 
-                pricePerKg: 5000,
-                category: 'Medium Value', 
-                products: ['Perhiasan Kaca', 'Mozaik', 'Aksesoris'],
+                name: 'Kaca Laut', material: 'Silica', quality: 'Baik', recycle: '75%', pricePerKg: 5000,
+                category: 'Medium Value', products: ['Perhiasan Kaca', 'Mozaik', 'Aksesoris'],
                 keywords: ['kaca', 'botol kaca', 'pecahan kaca', 'kaca laut']
             },
             karet: { 
-                name: 'Karet Ban', 
-                material: 'Rubber', 
-                quality: 'Sedang', 
-                recycle: '60%', 
-                pricePerKg: 4000,
-                category: 'Low Value', 
-                products: ['Tas Karet', 'Dompet', 'Sandals'],
+                name: 'Karet Ban', material: 'Rubber', quality: 'Sedang', recycle: '60%', pricePerKg: 4000,
+                category: 'Low Value', products: ['Tas Karet', 'Dompet', 'Sandals'],
                 keywords: ['karet', 'ban', 'rubber', 'karet ban']
             }
         };
 
         // ================================================================
         // 2. PRODUCT DATABASE
-        // ================================================================
-        // Data 12 produk fashion daur ulang untuk Marketplace
-        // Setiap produk memiliki: id, name, material, category, price,
-        // originalPrice, seller, image, wasteType, rating, reviews
         // ================================================================
         const products = [
             { id: 1, name: 'Eco Marine Tote Bag', material: 'Jaring Nelayan Nylon', category: 'tas', price: 185000,
@@ -1794,14 +1975,13 @@
         // ================================================================
         // 3. STATE / GLOBAL VARIABLES
         // ================================================================
-        let cart = [];                           // Keranjang belanja
-        let currentFilter = 'all';               // Filter marketplace
-        let currentSearch = '';                  // Keyword pencarian
-        let riwayatSetoran = JSON.parse(localStorage.getItem('riwayatSetoran')) || []; // Riwayat dari localStorage
-        let totalWaste = riwayatSetoran.reduce((sum, item) => sum + item.berat, 0); // Total kg limbah
-        let deliveryOption = 'antar';            // Opsi pengiriman: 'antar' atau 'dijemput'
+        let cart = [];
+        let currentFilter = 'all';
+        let currentSearch = '';
+        let riwayatSetoran = JSON.parse(localStorage.getItem('riwayatSetoran')) || [];
+        let totalWaste = riwayatSetoran.reduce((sum, item) => sum + item.berat, 0);
+        let deliveryOption = 'antar';
 
-        // Data ongkir per kota (0 = gratis)
         const ongkirData = {
             jember: 0, jakarta: 0, bogor: 0, depok: 0, tangerang: 0, bekasi: 0,
             bandung: 15000, surabaya: 35000, medan: 45000, 
@@ -1815,15 +1995,13 @@
         };
 
         // ================================================================
-        // 4. THEME TOGGLE (Dark/Light Mode)
+        // 4. THEME TOGGLE
         // ================================================================
         const themeToggle = document.getElementById('themeToggle');
         const html = document.documentElement;
         const savedTheme = localStorage.getItem('theme');
-        if (savedTheme) { 
-            html.setAttribute('data-theme', savedTheme);
-            updateThemeIcon(savedTheme); 
-        }
+        if (savedTheme) { html.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme); }
 
         themeToggle.addEventListener('click', () => {
             const current = html.getAttribute('data-theme');
@@ -1839,7 +2017,7 @@
         }
 
         // ================================================================
-        // 5. NAVBAR (Scroll & Hamburger)
+        // 5. NAVBAR
         // ================================================================
         const navbar = document.getElementById('navbar');
         window.addEventListener('scroll', () => {
@@ -1860,7 +2038,7 @@
         });
 
         // ================================================================
-        // 6. TOAST NOTIFICATION
+        // 6. TOAST
         // ================================================================
         function showToast(message) {
             const toast = document.getElementById('toast');
@@ -1871,62 +2049,29 @@
         }
 
         // ================================================================
-        // 7. NLP ENGINE (Natural Language Processing)
-        // ================================================================
-        // NLP Engine bertugas menganalisis teks deskripsi limbah dari user
-        // dengan 3 fungsi utama:
-        // 1. tokenize()      : Membersihkan teks (lowercase, hapus simbol)
-        //                      dan memecah menjadi array kata
-        // 2. detectWasteType(): Mencocokkan kata kunci dengan knowledge base
-        //                      menggunakan sistem scoring:
-        //                      - Keyword match      : +10 poin
-        //                      - Token mengandung keyword : +5 poin
-        //                      - Keyword mengandung token : +3 poin
-        //                      Confidence = (maxScore/50) × 100% (max 95%)
-        // 3. extractWeight()  : Mengekstrak angka berat dari teks dengan
-        //                      regex pattern (kg, kilogram, berat, dll)
-        // 4. extractQuality() : Mendeteksi kualitas dari kata kunci
-        //                      (Premium, Baik, Sedang, Rendah)
-        // 5. analyze()        : Fungsi utama yang menggabungkan semua
-        //                      analisis dalam satu objek hasil
+        // 7. NLP ENGINE
         // ================================================================
         const nlpEngine = {
-            /**
-             * tokenize - Membersihkan teks dan memecah menjadi array kata
-             * @param {string} text - Teks deskripsi dari user
-             * @returns {string[]} Array kata-kata hasil tokenisasi
-             */
             tokenize: function(text) {
                 return text.toLowerCase()
-                    .replace(/[^a-z0-9 ]/g, '')  // Hanya huruf, angka, spasi
-                    .split(' ')                   // Pecah per spasi
-                    .filter(word => word.length > 0); // Hapus string kosong
+                    .replace(/[^a-z0-9 ]/g, '')
+                    .split(' ')
+                    .filter(word => word.length > 0);
             },
 
-            /**
-             * detectWasteType - Mendeteksi jenis limbah dari teks
-             * Menggunakan sistem scoring untuk mencocokkan kata kunci
-             * @param {string} text - Teks deskripsi
-             * @returns {object} { type: string, confidence: number, scores: object }
-             */
             detectWasteType: function(text) {
                 const tokens = this.tokenize(text);
                 let scores = {};
-                
-                // Hitung skor untuk setiap jenis limbah di knowledge base
                 for (let [type, data] of Object.entries(materialDB)) {
                     let score = 0;
                     for (let keyword of data.keywords) {
-                        // R20: IF keyword cocok pada deskripsi THEN identifikasi jenis limbah
                         if (text.toLowerCase().includes(keyword.toLowerCase())) {
-                            score += 10;  // Keyword match (skor tertinggi)
+                            score += 10;
                         }
                         for (let token of tokens) {
-                            // Token mengandung keyword (partial match)
                             if (keyword.includes(token) && token.length > 2) {
                                 score += 5;
                             }
-                            // Keyword mengandung token (partial match)
                             if (token.includes(keyword) && keyword.length > 2) {
                                 score += 3;
                             }
@@ -1935,7 +2080,6 @@
                     scores[type] = score;
                 }
 
-                // Cari skor tertinggi sebagai hasil deteksi
                 let maxScore = 0;
                 let detectedType = null;
                 for (let [type, score] of Object.entries(scores)) {
@@ -1945,7 +2089,6 @@
                     }
                 }
 
-                // R21: Confidence = (score/50) × 100% (maks. 95%)
                 return {
                     type: detectedType,
                     confidence: Math.min(Math.round((maxScore / 50) * 100), 95),
@@ -1953,12 +2096,6 @@
                 };
             },
 
-            /**
-             * extractWeight - Mengekstrak berat dari teks
-             * Menggunakan 4 pola regex untuk mendeteksi angka + satuan kg
-             * @param {string} text - Teks deskripsi
-             * @returns {number|null} Berat dalam kg atau null jika tidak ditemukan
-             */
             extractWeight: function(text) {
                 const patterns = [
                     /(\d+[.,]?\d*)\s*(?:kg|kilogram|kg\.|kilo)/i,
@@ -1975,12 +2112,6 @@
                 return null;
             },
 
-            /**
-             * extractQuality - Mendeteksi kualitas limbah dari teks
-             * Mencocokkan kata kunci kualitas (Premium, Baik, Sedang, Rendah)
-             * @param {string} text - Teks deskripsi
-             * @returns {string|null} Kualitas yang terdeteksi atau null
-             */
             extractQuality: function(text) {
                 const qualityKeywords = {
                     'Premium': ['premium', 'excellent', 'sangat baik', 'grade a', 'kualitas tinggi'],
@@ -1999,12 +2130,6 @@
                 return null;
             },
 
-            /**
-             * analyze - Fungsi utama NLP Engine
-             * Menggabungkan semua analisis dalam satu objek hasil
-             * @param {string} text - Teks deskripsi
-             * @returns {object} { text, weight, quality, detectedType, confidence, scores }
-             */
             analyze: function(text) {
                 const weight = this.extractWeight(text);
                 const quality = this.extractQuality(text) || 'Baik';
@@ -2023,59 +2148,28 @@
         // ================================================================
         // 8. RULE-BASED ENGINE
         // ================================================================
-        // Rule-Based Engine bertugas menghitung nilai ekonomi dan
-        // memberikan rekomendasi berdasarkan aturan IF-THEN yang jelas.
-        // 
-        // Aturan yang diimplementasikan:
-        // R1-R4  : Economic Valuation (kualitas × multiplier)
-        // R5-R7  : Pricing Adjustment (diskon berdasarkan berat)
-        // R8-R13 : AI Recommendation (rekomendasi per jenis limbah)
-        // R14-R16: Production Recommendation (rekomendasi berdasarkan berat)
-        // R17    : Circular Impact Assessment (% daur ulang)
-        // ================================================================
         const ruleEngine = {
-            /**
-             * calculateValue - Menghitung nilai ekonomi limbah
-             * 
-             * R1: IF kualitas = Premium THEN harga × 1.5
-             * R2: IF kualitas = Baik   THEN harga × 1.0
-             * R3: IF kualitas = Sedang THEN harga × 0.7
-             * R4: IF kualitas = Rendah THEN harga × 0.4
-             * 
-             * R5: IF berat > 100 kg THEN diskon 15%
-             * R6: IF berat > 50 kg  THEN diskon 10%
-             * R7: IF berat > 25 kg  THEN diskon 5%
-             * 
-             * @param {string} type   - Jenis limbah (key dari materialDB)
-             * @param {number} weight - Berat dalam kg
-             * @param {string} quality - Kualitas (Premium/Baik/Sedang/Rendah)
-             * @returns {object} { total, perKg, category, discount }
-             */
             calculateValue: function(type, weight, quality) {
                 const data = materialDB[type];
                 if (!data) return { total: 0, perKg: 0, category: 'Unknown' };
 
                 const basePrice = data.pricePerKg;
-                
-                // R1-R4: Quality Multiplier
                 const qualityMultiplier = {
-                    'Premium': 1.5,   // R1
-                    'Baik': 1.0,      // R2
-                    'Sedang': 0.7,    // R3
-                    'Rendah': 0.4     // R4
+                    'Premium': 1.5,
+                    'Baik': 1.0,
+                    'Sedang': 0.7,
+                    'Rendah': 0.4
                 };
                 const multiplier = qualityMultiplier[quality] || 1.0;
 
-                // R5-R7: Diskon berdasarkan berat
                 let discount = 0;
-                if (weight > 100) discount = 0.15;   // R5
-                else if (weight > 50) discount = 0.10; // R6
-                else if (weight > 25) discount = 0.05; // R7
+                if (weight > 100) discount = 0.15;
+                else if (weight > 50) discount = 0.10;
+                else if (weight > 25) discount = 0.05;
 
-                // Hitung total: basePrice × weight × multiplier - diskon
                 let total = basePrice * weight * multiplier;
                 total = total - (total * discount);
-                if (total < 1000 && weight > 0) total = 1000; // Minimal Rp 1.000
+                if (total < 1000 && weight > 0) total = 1000;
 
                 return {
                     total: Math.round(total),
@@ -2085,22 +2179,10 @@
                 };
             },
 
-            /**
-             * getRecommendations - Memberikan rekomendasi produk
-             * 
-             * R8-R13: Rekomendasi berdasarkan jenis limbah
-             * R14-R16: Rekomendasi berdasarkan berat (<1kg, 1-5kg, >5kg)
-             * 
-             * @param {string} type   - Jenis limbah
-             * @param {number} weight - Berat dalam kg
-             * @returns {string[]} Daftar produk yang direkomendasikan
-             */
             getRecommendations: function(type, weight) {
                 const data = materialDB[type];
                 if (!data) return [];
                 const products = data.products || [];
-                
-                // R14: IF berat < 1 kg THEN rekomendasi produk kecil
                 if (weight < 1) {
                     return products.filter(p => 
                         p.includes('Dompet') || 
@@ -2108,47 +2190,29 @@
                         p.includes('Anting') ||
                         p.includes('Perhiasan')
                     );
-                } 
-                // R15: IF berat 1-5 kg THEN rekomendasi produk sedang
-                else if (weight < 5) {
+                } else if (weight < 5) {
                     return products.filter(p => 
                         p.includes('Tote') || 
                         p.includes('Sling') || 
                         p.includes('Dompet') ||
                         p.includes('Tas Jinjing')
                     );
-                } 
-                // R16: IF berat > 5 kg THEN rekomendasi semua produk
-                else {
+                } else {
                     return products;
                 }
             },
 
-            /**
-             * getRecycleStatus - Menghitung potensi daur ulang
-             * 
-             * R17: IF kualitas limbah THEN persentase daur ulang (45-95%)
-             * - Premium: 95%  (R17a)
-             * - Baik: 85%    (R17b)
-             * - Sedang: 70%  (R17c)
-             * - Rendah: 45%  (R17d)
-             * 
-             * @param {string} type    - Jenis limbah
-             * @param {string} quality - Kualitas
-             * @returns {object} { status, percentage }
-             */
             getRecycleStatus: function(type, quality) {
                 const data = materialDB[type];
                 if (!data) return { status: 'Tidak Diketahui', percentage: '0%' };
 
                 const recycleRates = {
-                    'Premium': 95,   // R17a
-                    'Baik': 85,     // R17b
-                    'Sedang': 70,   // R17c
-                    'Rendah': 45    // R17d
+                    'Premium': 95,
+                    'Baik': 85,
+                    'Sedang': 70,
+                    'Rendah': 45
                 };
                 const percentage = recycleRates[quality] || 50;
-                
                 let status = 'Layak Daur Ulang';
                 if (percentage < 50) status = 'Kurang Layak';
                 else if (percentage < 70) status = 'Cukup Layak';
@@ -2157,10 +2221,7 @@
         };
 
         // ================================================================
-        // 9. NLP ANALYSIS FUNCTIONS (Wrapper)
-        // ================================================================
-        // Fungsi pembungkus untuk memanggil NLP Engine dengan fallback
-        // Jika tidak terdeteksi, default ke 'jaring' dengan confidence 30%
+        // 9. NLP ANALYSIS FUNCTIONS
         // ================================================================
         function analyzeWasteDescription(text) {
             const result = nlpEngine.analyze(text);
@@ -2171,7 +2232,6 @@
             return result;
         }
 
-        // Menampilkan hasil analisis NLP di fitur demo
         function displayNLPResult(text) {
             const analysis = analyzeWasteDescription(text);
             const data = materialDB[analysis.detectedType];
@@ -2189,10 +2249,7 @@
         }
 
         // ================================================================
-        // 10. NLP SETOR LIMBAH (Real-time Detection)
-        // ================================================================
-        // Saat user mengetik di textarea, NLP langsung mendeteksi secara
-        // real-time dan menampilkan badge hasil deteksi
+        // 10. NLP SETOR LIMBAH
         // ================================================================
         const wasteDescription = document.getElementById('wasteDescription');
         const nlpDetectedBadge = document.getElementById('nlpDetectedBadge');
@@ -2209,7 +2266,6 @@
                             Terdeteksi: ${data.name} (${analysis.confidence}% confidence)
                         </span>
                     `;
-                    // Otomatis isi field berat jika terdeteksi
                     if (analysis.weight) {
                         document.getElementById('wasteWeight').value = analysis.weight;
                     }
@@ -2243,10 +2299,7 @@
         });
 
         // ================================================================
-        // 12. DELIVERY OPTIONS (Ongkir)
-        // ================================================================
-        // R18: IF kota = Jember/Jabodetabek THEN ongkir gratis
-        // R19: IF kota = luar Jabodetabek THEN ongkir Rp15.000-55.000
+        // 12. DELIVERY OPTIONS
         // ================================================================
         const deliveryOpts = document.querySelectorAll('.delivery-opt');
         const alamatSection = document.getElementById('alamatSection');
@@ -2287,31 +2340,18 @@
         }
 
         // ================================================================
-        // 13. SUBMIT SETOR DENGAN NLP + PROGRESS BAR (3-4 detik)
-        // ================================================================
-        // Proses:
-        // 1. Validasi input (foto & deskripsi)
-        // 2. Analisis NLP (dilakukan di awal, hasil disimpan)
-        // 3. Tampilkan progress bar dengan animasi mengisi 0% → 100%
-        // 4. Progress status berubah setiap 25%:
-        //    - 0-25% : Menganalisis deskripsi
-        //    - 25-50%: Mendeteksi jenis limbah
-        //    - 50-75%: Menghitung nilai ekonomi
-        //    - 75-100%: Menyusun rekomendasi
-        // 5. Setelah 3-4 detik, tampilkan hasil analisis
+        // 13. SUBMIT SETOR DENGAN NLP + PROGRESS BAR
         // ================================================================
         const submitBtn = document.getElementById('submitWasteBtn');
         const loadingContainer = document.getElementById('loadingContainer');
         const resultPlaceholder = document.getElementById('resultPlaceholder');
         const resultCard = document.getElementById('resultCard');
 
-        // Elemen progress
         const progressFill = document.getElementById('progressFill');
         const progressPercentage = document.getElementById('progressPercentage');
         const progressText = document.getElementById('progressText');
         const progressStatus = document.getElementById('progressStatus');
 
-        // Fungsi update progress bar
         function updateProgress(percent, text, status) {
             progressFill.style.width = percent + '%';
             progressPercentage.textContent = percent + '%';
@@ -2319,14 +2359,12 @@
             if (status) progressStatus.textContent = status;
         }
 
-        // Fungsi animasi progress (0% → 100% dalam durasi tertentu)
         function animateProgress(duration) {
             return new Promise((resolve) => {
                 const steps = 20;
                 const interval = duration / steps;
                 let current = 0;
                 
-                // Status berdasarkan progress
                 const statusSteps = [
                     { max: 25, text: '🧠 Menganalisis deskripsi limbah...', status: 'Memproses kata kunci dari teks...' },
                     { max: 50, text: '🔍 Mendeteksi jenis limbah...', status: 'Mencocokkan dengan knowledge base...' },
@@ -2339,7 +2377,6 @@
                     current += (100 / steps);
                     if (current > 100) current = 100;
                     
-                    // Update status berdasarkan progress
                     let currentStep = statusSteps[stepIndex];
                     if (currentStep && current > currentStep.max) {
                         stepIndex++;
@@ -2350,7 +2387,6 @@
                         }
                     }
                     
-                    // Update progress bar
                     progressFill.style.width = current + '%';
                     progressPercentage.textContent = Math.round(current) + '%';
                     
@@ -2369,7 +2405,6 @@
             const phone = document.getElementById('wastePhone').value || '-';
             const file = document.getElementById('wasteFileInput').files[0];
 
-            // ===== VALIDASI =====
             if (!file) {
                 showToast('⚠️ Upload foto limbah terlebih dahulu!');
                 return;
@@ -2379,7 +2414,6 @@
                 return;
             }
 
-            // ===== ANALISIS NLP (dilakukan di awal) =====
             const analysis = analyzeWasteDescription(description);
             const detectedType = analysis.detectedType || 'jaring';
             const data = materialDB[detectedType];
@@ -2392,34 +2426,24 @@
             const valuation = ruleEngine.calculateValue(detectedType, weight, quality);
             const recycle = ruleEngine.getRecycleStatus(detectedType, quality);
 
-            // ===== TAMPILKAN PROGRESS BAR =====
-            // Sembunyikan placeholder dan result
             resultPlaceholder.style.display = 'none';
             resultCard.style.display = 'none';
             
-            // Reset progress ke 0%
             progressFill.style.width = '0%';
             progressPercentage.textContent = '0%';
             progressText.textContent = '🧠 Menganalisis deskripsi limbah...';
             progressStatus.textContent = 'Memproses kata kunci dari teks...';
             loadingContainer.classList.add('show');
             
-            // Disable tombol
             this.disabled = true;
             this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
 
-            // ===== ANIMASI PROGRESS 3-4 DETIK =====
-            const duration = Math.floor(Math.random() * 1000) + 3000; // 3000-4000ms
+            const duration = Math.floor(Math.random() * 1000) + 3000;
             await animateProgress(duration);
 
-            // ===== TAMPILKAN HASIL =====
-            // Sembunyikan loading
             loadingContainer.classList.remove('show');
-
-            // Tampilkan result card
             resultCard.style.display = 'block';
 
-            // Isi data hasil
             document.getElementById('resultMaterialName').textContent = data.name;
             document.getElementById('resultMaterialType').textContent = data.material;
             document.getElementById('resultMaterial').textContent = data.material;
@@ -2430,15 +2454,12 @@
             document.getElementById('resultCategory').textContent = valuation.category;
             document.getElementById('resultPenyetor').textContent = name;
 
-            // Tampilkan analisis NLP
             document.getElementById('nlpAnalysisText').textContent = 
                 `NLP menganalisis: "${description}" → Deteksi: ${data.name} (${analysis.confidence}% confidence)`;
 
-            // Opsi pengiriman
             const deliveryLabel = deliveryOption === 'antar' ? '🚶 Antar Sendiri' : '🚚 Dijemput FC';
             document.getElementById('resultDelivery').textContent = deliveryLabel;
 
-            // Alamat & ongkir (jika dijemput)
             if (deliveryOption === 'dijemput') {
                 const city = document.getElementById('wasteCity').value;
                 const ongkir = ongkirData[city] || 0;
@@ -2458,12 +2479,10 @@
                 document.getElementById('resultOngkirRow').style.display = 'none';
             }
 
-            // Rekomendasi produk
             const recommendations = ruleEngine.getRecommendations(detectedType, weight);
             const productContainer = document.getElementById('resultProducts');
             productContainer.innerHTML = recommendations.map(p => `<span>🛍️ ${p}</span>`).join('');
 
-            // ===== SIMPAN RIWAYAT =====
             const now = new Date();
             const tanggal = `${now.getDate()}/${now.getMonth()+1}/${now.getFullYear()} ${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
 
@@ -2475,40 +2494,30 @@
             const address = document.getElementById('wasteAddress').value || '-';
 
             const record = {
-                tanggal, 
-                penyetor: name, 
-                jenis: data.name, 
-                material: data.material,
-                berat: weight, 
-                nilai: valuation.total, 
-                produk: recommendations.join(', '),
+                tanggal, penyetor: name, jenis: data.name, material: data.material,
+                berat: weight, nilai: valuation.total, produk: recommendations.join(', '),
                 pengiriman: deliveryOption === 'antar' ? 'Antar Sendiri' : 'Dijemput FC',
                 alamat: deliveryOption === 'dijemput' ? address : '-',
-                ongkir: ongkir, 
-                ongkirText: ongkirText,
-                status: status, 
-                statusClass: statusClass,
-                nlpConfidence: analysis.confidence, 
-                deskripsi: description
+                ongkir: ongkir, ongkirText: ongkirText,
+                status: status, statusClass: statusClass,
+                nlpConfidence: analysis.confidence, deskripsi: description
             };
 
             riwayatSetoran.push(record);
             localStorage.setItem('riwayatSetoran', JSON.stringify(riwayatSetoran));
 
-            // Update total waste di hero
             totalWaste += weight;
             document.getElementById('totalWasteHero').textContent = totalWaste.toLocaleString();
 
             renderRiwayat();
             showToast(`✅ Setoran berhasil! ${data.name} - Rp ${valuation.total.toLocaleString()}`);
 
-            // Aktifkan tombol kembali
             this.disabled = false;
             this.innerHTML = '<i class="fas fa-brain"></i> Analisis NLP & Setor Limbah';
         });
 
         // ================================================================
-        // 14. RIWAYAT (Render dari localStorage)
+        // 14. RIWAYAT
         // ================================================================
         function renderRiwayat() {
             const tbody = document.getElementById('riwayatBody');
@@ -2537,7 +2546,7 @@
         }
 
         // ================================================================
-        // 15. NLP ANALYSIS FEATURE (Demo Fitur 1)
+        // 15. NLP ANALYSIS FEATURE
         // ================================================================
         document.getElementById('nlpAnalyzeBtn')?.addEventListener('click', () => {
             const text = document.getElementById('nlpTextInput').value;
@@ -2556,7 +2565,7 @@
         });
 
         // ================================================================
-        // 16. RULE-BASED VALUATION (Demo Fitur 2)
+        // 16. RULE-BASED VALUATION
         // ================================================================
         document.getElementById('ruleValuationBtn')?.addEventListener('click', () => {
             const type = document.getElementById('ruleType').value;
@@ -2570,7 +2579,7 @@
         });
 
         // ================================================================
-        // 17. RULE-BASED RECOMMENDATION (Demo Fitur 3)
+        // 17. RULE-BASED RECOMMENDATION
         // ================================================================
         document.getElementById('recBtn')?.addEventListener('click', () => {
             const type = document.getElementById('recType').value;
@@ -2782,7 +2791,7 @@
         });
 
         // ================================================================
-        // 24. INIT (Initialisasi)
+        // 24. INIT
         // ================================================================
         renderProducts();
         updateCartUI();
@@ -2790,7 +2799,6 @@
         document.getElementById('totalWasteHero').textContent = totalWaste.toLocaleString();
         updateOngkir();
 
-        // Deteksi awal untuk teks yang sudah ada di textarea
         setTimeout(() => {
             const initialText = document.getElementById('wasteDescription').value;
             if (initialText.trim().length > 3) {
