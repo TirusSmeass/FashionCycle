@@ -1329,11 +1329,15 @@
             grid-template-columns: 1fr 1fr;
             gap: 40px;
             margin-top: 30px;
-            align-items: start;
+            align-items: stretch;
         }
         .volunteer-card {
             padding: 28px;
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
         }
         .volunteer-card .vol-avatar {
             width: 80px;
@@ -1370,6 +1374,7 @@
             font-size: 0.9rem;
             color: var(--text-muted);
             line-height: 1.7;
+            flex: 1;
         }
         .volunteer-card .vol-chat-btn {
             margin-top: 14px;
@@ -1385,6 +1390,20 @@
         }
         .volunteer-card .vol-chat-btn:hover {
             transform: scale(1.05);
+        }
+
+        /* ===== ONGKIR STYLE ===== */
+        .ongkir-free {
+            color: #55efc4;
+            font-weight: 700;
+        }
+        .ongkir-paid {
+            color: #fdcb6e;
+            font-weight: 700;
+        }
+        .ongkir-far {
+            color: #e17055;
+            font-weight: 700;
         }
 
         /* ===== RESPONSIVE TAMBAHAN ===== */
@@ -1533,7 +1552,7 @@
             <p>Platform AI Agent berbasis mobile yang mengubah limbah pesisir menjadi produk fashion bernilai ekonomi melalui circular economy digital.</p>
             <a href="#setor" class="btn-primary"><i class="fas fa-rocket"></i> Mulai Setor Limbah</a>
             
-            <!-- TAMBAHAN: Link Cepat ke Volunteer & CS -->
+            <!-- Link Cepat ke Volunteer & CS -->
             <div style="margin-top:16px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
                 <a href="#volunteer" style="color:rgba(255,255,255,0.8); font-size:0.9rem; text-decoration:none; border:1px solid rgba(255,255,255,0.2); padding:8px 20px; border-radius:100px; transition:all 0.3s;">
                     <i class="fas fa-graduation-cap"></i> Bimbingan Volunteer
@@ -1600,7 +1619,7 @@
                         <label>🚚 Opsi Pengiriman</label>
                         <div class="delivery-options" id="deliveryOptions">
                             <div class="delivery-opt active" data-opt="antar"><i class="fas fa-walking"></i>Antar Sendiri<span class="sub">Ke drop point terdekat</span></div>
-                            <div class="delivery-opt" data-opt="dijemput"><i class="fas fa-truck"></i>Dijemput Pihak FC<span class="sub" id="deliverySub">✅ Gratis untuk Jember & Jabodetabek</span></div>
+                            <div class="delivery-opt" data-opt="dijemput"><i class="fas fa-truck"></i>Dijemput Pihak FC<span class="sub" id="deliverySub">✅ Gratis untuk Jember & Surabaya</span></div>
                         </div>
                     </div>
                     <div class="alamat-section" id="alamatSection">
@@ -1611,22 +1630,56 @@
                         <div class="form-group" style="margin-bottom:0;">
                             <label>📍 Pilih Kota</label>
                             <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                                <select id="wasteCity" style="flex:1; min-width:120px; padding:10px 14px; border-radius:var(--radius-sm); border:2px solid rgba(255,255,255,0.1); background:var(--bg); color:var(--text);">
-                                    <option value="jember" selected>Jember (Gratis)</option>
-                                    <option value="jakarta">Jakarta (Gratis)</option>
-                                    <option value="bogor">Bogor (Gratis)</option>
-                                    <option value="depok">Depok (Gratis)</option>
-                                    <option value="tangerang">Tangerang (Gratis)</option>
-                                    <option value="bekasi">Bekasi (Gratis)</option>
-                                    <option value="bandung">Bandung (Rp 15.000)</option>
-                                    <option value="surabaya">Surabaya (Rp 35.000)</option>
-                                    <option value="medan">Medan (Rp 45.000)</option>
-                                    <option value="makassar">Makassar (Rp 50.000)</option>
-                                    <option value="bali">Bali (Rp 55.000)</option>
+                                <select id="wasteCity" style="flex:1; min-width:160px; padding:10px 14px; border-radius:var(--radius-sm); border:2px solid rgba(255,255,255,0.1); background:var(--bg); color:var(--text);">
+                                    <!-- Zona 1: GRATIS -->
+                                    <optgroup label="✅ GRATIS (Zona 1)">
+                                        <option value="jember" selected>Jember (Gratis)</option>
+                                        <option value="surabaya">Surabaya (Gratis)</option>
+                                    </optgroup>
+                                    <!-- Zona 2: Jawa Timur -->
+                                    <optgroup label="📍 Zona 2 - Jawa Timur (Rp15.000-35.000)">
+                                        <option value="malang">Malang (Rp 15.000)</option>
+                                        <option value="pasuruan">Pasuruan (Rp 20.000)</option>
+                                        <option value="lumajang">Lumajang (Rp 18.000)</option>
+                                        <option value="probolinggo">Probolinggo (Rp 25.000)</option>
+                                        <option value="bondowoso">Bondowoso (Rp 22.000)</option>
+                                        <option value="situbondo">Situbondo (Rp 28.000)</option>
+                                        <option value="banyuwangi">Banyuwangi (Rp 35.000)</option>
+                                    </optgroup>
+                                    <!-- Zona 3: Jawa Tengah & Yogyakarta -->
+                                    <optgroup label="📍 Zona 3 - Jateng & DIY (Rp40.000-50.000)">
+                                        <option value="semarang">Semarang (Rp 40.000)</option>
+                                        <option value="solo">Solo (Rp 45.000)</option>
+                                        <option value="yogyakarta">Yogyakarta (Rp 50.000)</option>
+                                        <option value="purwokerto">Purwokerto (Rp 48.000)</option>
+                                    </optgroup>
+                                    <!-- Zona 4: Jawa Barat & Jakarta -->
+                                    <optgroup label="📍 Zona 4 - Jabar & Jabodetabek (Rp60.000-70.000)">
+                                        <option value="jakarta">Jakarta (Rp 65.000)</option>
+                                        <option value="bogor">Bogor (Rp 68.000)</option>
+                                        <option value="depok">Depok (Rp 65.000)</option>
+                                        <option value="tangerang">Tangerang (Rp 70.000)</option>
+                                        <option value="bekasi">Bekasi (Rp 66.000)</option>
+                                        <option value="bandung">Bandung (Rp 60.000)</option>
+                                    </optgroup>
+                                    <!-- Zona 5: Luar Jawa -->
+                                    <optgroup label="📍 Zona 5 - Luar Jawa (Rp85.000-180.000)">
+                                        <option value="bali">Bali (Rp 85.000)</option>
+                                        <option value="lombok">Lombok (Rp 95.000)</option>
+                                        <option value="sumbawa">Sumbawa (Rp 110.000)</option>
+                                        <option value="flores">Flores (Rp 125.000)</option>
+                                        <option value="makassar">Makassar (Rp 130.000)</option>
+                                        <option value="medan">Medan (Rp 120.000)</option>
+                                        <option value="ambon">Ambon (Rp 150.000)</option>
+                                        <option value="papua">Papua (Rp 180.000)</option>
+                                    </optgroup>
                                 </select>
-                                <span id="ongkirDisplay" style="font-weight:700; color:#55efc4; font-size:1.1rem; min-width:100px;">✅ Gratis</span>
+                                <span id="ongkirDisplay" style="font-weight:700; font-size:1.1rem; min-width:120px; padding:6px 12px; border-radius:8px; background:rgba(0,0,0,0.05);">✅ Gratis</span>
                             </div>
-                            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;" id="ongkirNote"><i class="fas fa-info-circle"></i> Gratis ongkir untuk wilayah Jember & Jabodetabek</p>
+                            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;" id="ongkirNote">
+                                <i class="fas fa-info-circle"></i> 
+                                <span id="ongkirDetail">Gratis ongkir untuk wilayah Jember & Surabaya</span>
+                            </p>
                         </div>
                     </div>
                     <button class="submit-btn" id="submitWasteBtn"><i class="fas fa-brain"></i> Analisis NLP & Setor Limbah</button>
@@ -1796,83 +1849,74 @@
     </section>
 
     <!-- ========== VOLUNTEER MAHASISWA ========== -->
-<section class="volunteer-section" id="volunteer">
-    <div class="container">
-        <span class="section-badge"><i class="fas fa-graduation-cap"></i> Bimbingan</span>
-        <h2 class="section-title"><span>Volunteer</span> Mahasiswa <span>Pendamping</span></h2>
-        <p class="section-desc">Butuh bantuan atau bimbingan cara menggunakan FashionCycle AI? Mahasiswa volunteer dari UNESA dan Universitas Jember siap memandu Anda secara gratis melalui WhatsApp!</p>
+    <section class="volunteer-section" id="volunteer">
+        <div class="container">
+            <span class="section-badge"><i class="fas fa-graduation-cap"></i> Bimbingan</span>
+            <h2 class="section-title"><span>Volunteer</span> Mahasiswa <span>Pendamping</span></h2>
+            <p class="section-desc">Butuh bantuan atau bimbingan cara menggunakan FashionCycle AI? Mahasiswa volunteer dari UNESA dan Universitas Jember siap memandu Anda secara gratis melalui WhatsApp!</p>
 
-        <div class="volunteer-grid">
-            <!-- UNESA 1 -->
-            <div class="volunteer-card glass-card">
-                <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
-                <div class="vol-name">Ahmad Naufal Tirus</div>
-                <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
-                <span class="vol-badge">🌟 Volunteer Senior</span>
-                <div class="vol-desc">
-                    Berpengalaman dalam pengembangan AI dan NLP. Siap membantu Anda memahami cara kerja FashionCycle AI, fitur setor limbah, dan analisis NLP.
+            <div class="volunteer-grid">
+                <!-- UNESA 1 -->
+                <div class="volunteer-card glass-card">
+                    <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="vol-name">Ahmad Naufal Tirus</div>
+                    <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
+                    <span class="vol-badge">🌟 Volunteer Senior</span>
+                    <div class="vol-desc">
+                        Berpengalaman dalam pengembangan AI dan NLP. Siap membantu Anda memahami cara kerja FashionCycle AI, fitur setor limbah, dan analisis NLP.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6282143854418?text=Halo%20Bang%20Naufal%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
                 </div>
-                <button class="vol-chat-btn" onclick="window.open('https://wa.me/6282143854418?text=Halo%20Bang%20Naufal%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
-                    <i class="fab fa-whatsapp"></i> Chat Bimbingan
-                </button>
-            </div>
 
-            <!-- UNESA 2 -->
-            <div class="volunteer-card glass-card">
-                <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
-                <div class="vol-name">Shevi Kusuma Wardani</div>
-                <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
-                <span class="vol-badge">🌟 Volunteer Senior</span>
-                <div class="vol-desc">
-                    Spesialis dalam Circular Impact Tracker dan pemberdayaan UMKM. Siap membantu Anda memahami dampak lingkungan dari setiap setoran dan cara menggunakan fitur tracker.
+                <!-- UNESA 2 -->
+                <div class="volunteer-card glass-card">
+                    <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="vol-name">Shevi Kusuma Wardani</div>
+                    <div class="vol-role">Mahasiswa D4 Manajemen Informatika - UNESA</div>
+                    <span class="vol-badge">🌟 Volunteer Senior</span>
+                    <div class="vol-desc">
+                        Spesialis dalam Circular Impact Tracker dan pemberdayaan UMKM. Siap membantu Anda memahami dampak lingkungan dari setiap setoran dan cara menggunakan fitur tracker.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6285730553648?text=Halo%20Shevi%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
                 </div>
-                <button class="vol-chat-btn" onclick="window.open('https://wa.me/6285730553648?text=Halo%20Shevi%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
-                    <i class="fab fa-whatsapp"></i> Chat Bimbingan
-                </button>
-            </div>
 
-            <!-- JEMBER 1 -->
-            <div class="volunteer-card glass-card">
-                <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
-                <div class="vol-name">Moch. Rizal Fahmi</div>
-                <div class="vol-role">Mahasiswa Teknik Informatika - Universitas Jember</div>
-                <span class="vol-badge">🌊 Volunteer Lokal Jember</span>
-                <div class="vol-desc">
-                    Berpengalaman dalam pengelolaan limbah pesisir dan pemberdayaan masyarakat pesisir Jember. Siap membantu Anda mengidentifikasi limbah lokal dan potensi ekonominya.
+                <!-- JEMBER 1 -->
+                <div class="volunteer-card glass-card">
+                    <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="vol-name">Moch. Rizal Fahmi</div>
+                    <div class="vol-role">Mahasiswa Teknik Informatika - Universitas Jember</div>
+                    <span class="vol-badge">🌊 Volunteer Lokal Jember</span>
+                    <div class="vol-desc">
+                        Berpengalaman dalam pengelolaan limbah pesisir dan pemberdayaan masyarakat pesisir Jember. Siap membantu Anda mengidentifikasi limbah lokal dan potensi ekonominya.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6281234567890?text=Halo%20Rizal%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
                 </div>
-                <button class="vol-chat-btn" onclick="window.open('https://wa.me/6281234567890?text=Halo%20Rizal%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
-                    <i class="fab fa-whatsapp"></i> Chat Bimbingan
-                </button>
-            </div>
 
-            <!-- JEMBER 2 -->
-            <div class="volunteer-card glass-card">
-                <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
-                <div class="vol-name">Rina Widya Lestari</div>
-                <div class="vol-role">Mahasiswa Manajemen - Universitas Jember</div>
-                <span class="vol-badge">🌊 Volunteer Lokal Jember</span>
-                <div class="vol-desc">
-                    Ahli dalam pemberdayaan UMKM fesyen dan pemasaran produk daur ulang. Siap membantu Anda memasarkan produk fashion berbahan limbah pesisir.
+                <!-- JEMBER 2 -->
+                <div class="volunteer-card glass-card">
+                    <div class="vol-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <div class="vol-name">Rina Widya Lestari</div>
+                    <div class="vol-role">Mahasiswa Manajemen - Universitas Jember</div>
+                    <span class="vol-badge">🌊 Volunteer Lokal Jember</span>
+                    <div class="vol-desc">
+                        Ahli dalam pemberdayaan UMKM fesyen dan pemasaran produk daur ulang. Siap membantu Anda memasarkan produk fashion berbahan limbah pesisir.
+                    </div>
+                    <button class="vol-chat-btn" onclick="window.open('https://wa.me/6281234567891?text=Halo%20Rina%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
+                        <i class="fab fa-whatsapp"></i> Chat Bimbingan
+                    </button>
                 </div>
-                <button class="vol-chat-btn" onclick="window.open('https://wa.me/6281234567891?text=Halo%20Rina%2C%20saya%20butuh%20bimbingan%20menggunakan%20FashionCycle%20AI')">
-                    <i class="fab fa-whatsapp"></i> Chat Bimbingan
-                </button>
             </div>
-        </div>
-
-        <div style="text-align:center; margin-top:24px; padding:16px; background:rgba(0,184,148,0.05); border-radius:var(--radius-sm); border-left:4px solid var(--primary);">
-            <p style="font-size:0.9rem; color:var(--text-muted);">
-                <i class="fas fa-info-circle" style="color:var(--primary);"></i> 
-                <strong>Gratis!</strong> Volunteer mahasiswa dari UNESA dan Universitas Jember siap membimbing Anda menggunakan FashionCycle AI kapan saja melalui WhatsApp.
-            </p>
-        </div>
-    </div>
-</section>
 
             <div style="text-align:center; margin-top:24px; padding:16px; background:rgba(0,184,148,0.05); border-radius:var(--radius-sm); border-left:4px solid var(--primary);">
                 <p style="font-size:0.9rem; color:var(--text-muted);">
                     <i class="fas fa-info-circle" style="color:var(--primary);"></i> 
-                    <strong>Gratis!</strong> Volunteer mahasiswa siap membimbing Anda menggunakan FashionCycle AI kapan saja melalui WhatsApp.
+                    <strong>Gratis!</strong> Volunteer mahasiswa dari UNESA dan Universitas Jember siap membimbing Anda menggunakan FashionCycle AI kapan saja melalui WhatsApp.
                 </p>
             </div>
         </div>
@@ -2006,16 +2050,70 @@
         let totalWaste = riwayatSetoran.reduce((sum, item) => sum + item.berat, 0);
         let deliveryOption = 'antar';
 
+        // ===== ONGKIR: JEMBER & SURABAYA GRATIS, LAINNYA SESUAI JARAK =====
         const ongkirData = {
-            jember: 0, jakarta: 0, bogor: 0, depok: 0, tangerang: 0, bekasi: 0,
-            bandung: 15000, surabaya: 35000, medan: 45000, 
-            makassar: 50000, bali: 55000
+            // Zona 1: GRATIS
+            jember: 0,
+            surabaya: 0,
+            // Zona 2: Jawa Timur (dekat)
+            malang: 15000,
+            pasuruan: 20000,
+            probolinggo: 25000,
+            lumajang: 18000,
+            bondowoso: 22000,
+            situbondo: 28000,
+            banyuwangi: 35000,
+            // Zona 3: Jawa Tengah & Yogyakarta
+            semarang: 40000,
+            solo: 45000,
+            yogyakarta: 50000,
+            purwokerto: 48000,
+            // Zona 4: Jawa Barat & Jakarta
+            jakarta: 65000,
+            bogor: 68000,
+            depok: 65000,
+            tangerang: 70000,
+            bekasi: 66000,
+            bandung: 60000,
+            // Zona 5: Luar Jawa
+            bali: 85000,
+            lombok: 95000,
+            sumbawa: 110000,
+            flores: 125000,
+            makassar: 130000,
+            medan: 120000,
+            ambon: 150000,
+            papua: 180000
         };
+
         const kotaLabels = {
-            jember: 'Jember', jakarta: 'Jakarta', bogor: 'Bogor', depok: 'Depok', 
-            tangerang: 'Tangerang', bekasi: 'Bekasi', bandung: 'Bandung',
-            surabaya: 'Surabaya', medan: 'Medan', makassar: 'Makassar',
-            bali: 'Bali'
+            jember: 'Jember',
+            surabaya: 'Surabaya',
+            malang: 'Malang',
+            pasuruan: 'Pasuruan',
+            probolinggo: 'Probolinggo',
+            lumajang: 'Lumajang',
+            bondowoso: 'Bondowoso',
+            situbondo: 'Situbondo',
+            banyuwangi: 'Banyuwangi',
+            semarang: 'Semarang',
+            solo: 'Solo',
+            yogyakarta: 'Yogyakarta',
+            purwokerto: 'Purwokerto',
+            jakarta: 'Jakarta',
+            bogor: 'Bogor',
+            depok: 'Depok',
+            tangerang: 'Tangerang',
+            bekasi: 'Bekasi',
+            bandung: 'Bandung',
+            bali: 'Bali',
+            lombok: 'Lombok',
+            sumbawa: 'Sumbawa',
+            flores: 'Flores',
+            makassar: 'Makassar',
+            medan: 'Medan',
+            ambon: 'Ambon',
+            papua: 'Papua'
         };
 
         // ================================================================
@@ -2323,12 +2421,14 @@
         });
 
         // ================================================================
-        // 12. DELIVERY OPTIONS
+        // 12. DELIVERY OPTIONS (Ongkir)
         // ================================================================
         const deliveryOpts = document.querySelectorAll('.delivery-opt');
         const alamatSection = document.getElementById('alamatSection');
         const ongkirDisplay = document.getElementById('ongkirDisplay');
         const ongkirNote = document.getElementById('ongkirNote');
+        const ongkirDetail = document.getElementById('ongkirDetail');
+        const deliverySub = document.getElementById('deliverySub');
 
         deliveryOpts.forEach(opt => {
             opt.addEventListener('click', () => {
@@ -2350,21 +2450,48 @@
             const city = document.getElementById('wasteCity').value;
             const ongkir = ongkirData[city] || 0;
             const cityLabel = kotaLabels[city] || city;
+            
             if (ongkir === 0) {
+                // GRATIS
                 ongkirDisplay.innerHTML = '✅ Gratis';
                 ongkirDisplay.style.color = '#55efc4';
-                ongkirNote.innerHTML = `<i class="fas fa-info-circle"></i> Gratis ongkir untuk wilayah ${cityLabel}`;
-                document.getElementById('deliverySub').textContent = '✅ Gratis untuk Jember & Jabodetabek';
-            } else {
+                ongkirDisplay.style.background = 'rgba(85, 239, 196, 0.15)';
+                ongkirDetail.textContent = `Gratis ongkir untuk wilayah ${cityLabel}`;
+                if (deliverySub) {
+                    deliverySub.textContent = '✅ Gratis untuk Jember & Surabaya';
+                }
+            } else if (ongkir <= 35000) {
+                // DEKAT (Jawa Timur)
                 ongkirDisplay.textContent = `Rp ${ongkir.toLocaleString()}`;
-                ongkirDisplay.style.color = 'var(--primary)';
-                ongkirNote.innerHTML = `<i class="fas fa-info-circle"></i> Ongkir Rp ${ongkir.toLocaleString()} untuk wilayah ${cityLabel}`;
-                document.getElementById('deliverySub').textContent = `Rp ${ongkir.toLocaleString()} untuk luar kota`;
+                ongkirDisplay.style.color = '#fdcb6e';
+                ongkirDisplay.style.background = 'rgba(253, 203, 110, 0.15)';
+                ongkirDetail.textContent = `Ongkir Rp ${ongkir.toLocaleString()} untuk wilayah ${cityLabel} (Jawa Timur)`;
+                if (deliverySub) {
+                    deliverySub.textContent = `Rp ${ongkir.toLocaleString()} untuk wilayah Jawa Timur`;
+                }
+            } else if (ongkir <= 70000) {
+                // SEDANG (Jawa Tengah, Jabar, Jakarta)
+                ongkirDisplay.textContent = `Rp ${ongkir.toLocaleString()}`;
+                ongkirDisplay.style.color = '#fdcb6e';
+                ongkirDisplay.style.background = 'rgba(253, 203, 110, 0.15)';
+                ongkirDetail.textContent = `Ongkir Rp ${ongkir.toLocaleString()} untuk wilayah ${cityLabel} (Jawa)`;
+                if (deliverySub) {
+                    deliverySub.textContent = `Rp ${ongkir.toLocaleString()} untuk wilayah Jawa`;
+                }
+            } else {
+                // JAUH (Luar Jawa)
+                ongkirDisplay.textContent = `Rp ${ongkir.toLocaleString()}`;
+                ongkirDisplay.style.color = '#e17055';
+                ongkirDisplay.style.background = 'rgba(225, 112, 85, 0.15)';
+                ongkirDetail.textContent = `Ongkir Rp ${ongkir.toLocaleString()} untuk wilayah ${cityLabel} (Luar Jawa)`;
+                if (deliverySub) {
+                    deliverySub.textContent = `Rp ${ongkir.toLocaleString()} untuk luar Jawa`;
+                }
             }
         }
 
         // ================================================================
-        // 13. SUBMIT SETOR DENGAN NLP + PROGRESS BAR
+        // 13. SUBMIT SETOR DENGAN NLP + PROGRESS BAR (3-4 detik)
         // ================================================================
         const submitBtn = document.getElementById('submitWasteBtn');
         const loadingContainer = document.getElementById('loadingContainer');
@@ -2842,7 +2969,7 @@
         console.log('🧠 FashionCycle AI — NLP + Rule-Based Engine');
         console.log('📝 NLP: Menganalisis teks deskripsi limbah');
         console.log('⚖️ Rule-Based: Menentukan harga & rekomendasi berdasarkan aturan');
-        console.log('✅ Ongkir GRATIS untuk Jember & Jabodetabek!');
+        console.log('✅ Ongkir GRATIS untuk Jember & Surabaya!');
         console.log('🌊 Coba tulis deskripsi limbah di form setor!');
     </script>
 </body>
